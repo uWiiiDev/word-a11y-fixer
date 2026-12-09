@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Barrierefreiheits-Fixer – 100 % im Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="m9 15 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Word Barrierefreiheits-Fixer</h1>
+          <p class="subtitle">1-Klick-Korrektur für .docx nach WCAG 2.1 AA · BITV 2.0 · EN 301 549</p>
+        </div>
+      </div>
+      <div class="privacy-badge" title="Verarbeitung findet zu 100 % in Ihrem Browser statt – kein Upload an einen Server">
+        <span class="dot" aria-hidden="true"></span>
+        <span>100 % im Browser · Kein Server · Ohne KI</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Upload / 1-Click Dropzone -->
+    <section class="card upload-card" aria-labelledby="upload-heading">
+      <h2 id="upload-heading" class="sr-only">Word-Dokument auswählen und reparieren</h2>
+
+      <div
+        id="dropzone"
+        class="dropzone"
+        role="button"
+        tabindex="0"
+        aria-label="Word-Dokument im .docx-Format hier ablegen oder per Klick auswählen"
+      >
+        <input id="file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only" />
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="dropzone-title">.docx-Datei hier ablegen oder klicken</p>
+        <p class="dropzone-hint">Sofortiger 1-Klick-Fix direkt im Browser · Datei verlässt niemals Ihren Computer</p>
+        <span class="btn btn-primary dropzone-btn" aria-hidden="true">Word-Datei auswählen &amp; reparieren</span>
+      </div>
+
+      <!-- Collapsible Options -->
+      <details class="options-panel" id="options-panel">
+        <summary>
+          <span>Erweiterte Fix-Optionen</span>
+          <span class="summary-meta">Standardmäßig optimal vorkonfiguriert</span>
+        </summary>
+        <div class="options-body">
+          <div class="option-row-select">
+            <label for="opt-language">Dokument-Hauptsprache:</label>
+            <select id="opt-language">
+              <option value="auto" selected>Automatisch erkennen (Standard: Deutsch)</option>
+              <option value="de-DE">Deutsch (Deutschland · de-DE)</option>
+              <option value="de-AT">Deutsch (Österreich · de-AT)</option>
+              <option value="de-CH">Deutsch (Schweiz · de-CH)</option>
+              <option value="en-US">Englisch (US · en-US)</option>
+              <option value="en-GB">Englisch (UK · en-GB)</option>
+              <option value="fr-FR">Französisch (fr-FR)</option>
+            </select>
+          </div>
+
+          <fieldset class="options-grid">
+            <legend>Automatische Korrekturen</legend>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_language" checked />
+              <span>Dokumentsprache setzen (Screenreader-Aussprache)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_title" checked />
+              <span>Fehlenden Dokumenttitel ergänzen</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_fake_headings" checked />
+              <span>Visuelle Überschriften in echte Formatvorlagen umwandeln</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_heading_hierarchy" checked />
+              <span>Übersprungene Überschriften-Ebenen korrigieren</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_images" checked />
+              <span>Dekorative Grafiken &amp; Bildunterschriften als Alt-Text übernehmen</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_tables" checked />
+              <span>Tabellenkopfzeilen &amp; Zeilenumbruch-Schutz setzen</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_lists" checked />
+              <span>Manuelle Aufzählungen in echte Word-Listen umwandeln</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_empty_paragraphs" checked />
+              <span>Überflüssige leere Absätze durch saubere Abstände ersetzen</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_contrast" checked />
+              <span>Schwache Text-Kontraste auf WCAG AA (≥ 4,5:1) anpassen</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_hyperlinks" checked />
+              <span>Hyperlink-QuickInfos ergänzen &amp; rohe lange URLs kürzen</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="options-grid options-layout">
+            <legend>Optionale Layout-Anpassungen (verändern den Umbruch)</legend>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_justify" />
+              <span>Blocksatz in linksbündigen Flattersatz umwandeln</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-fix_min_font_size" />
+              <span>Kleine Schriftgrößen (&lt; 10 pt) auf 11 pt anheben</span>
+            </label>
+          </fieldset>
+
+          <div class="options-actions" id="reprocess-bar" hidden>
+            <button type="button" id="btn-reprocess" class="btn btn-secondary">
+              Optionen auf aktuelles Dokument anwenden
+            </button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Live Status / Error Region -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Results Section -->
+    <div id="results-area" hidden>
+      <!-- Score & Download Hero -->
+      <section class="card result-hero" aria-labelledby="result-heading">
+        <div class="result-top">
+          <div class="result-meta">
+            <p class="eyebrow">Fertig verarbeitet</p>
+            <h2 id="result-heading" class="result-filename">Dokument.docx</h2>
+            <div class="meta-pills" id="meta-pills"></div>
+          </div>
+
+          <div class="score-compare" aria-label="Barrierefreiheits-Score Vergleich">
+            <div class="score-box">
+              <span class="score-label">Vorher</span>
+              <span class="score-value" id="score-before">0 %</span>
+            </div>
+            <div class="score-arrow" aria-hidden="true">→</div>
+            <div class="score-box score-box-after">
+              <span class="score-label">Nachher</span>
+              <span class="score-value" id="score-after">0 %</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-bar">
+          <a id="btn-download" class="btn btn-success btn-lg" href="#" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="download-label">Barrierefreie .docx herunterladen</span>
+          </a>
+          <button type="button" id="btn-new-file" class="btn btn-ghost">
+            Andere Datei prüfen
+          </button>
+        </div>
+
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+      <!-- Inline Image Alt-Text Quick Editor -->
+      <section class="card" id="images-section" aria-labelledby="images-heading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="images-heading">Bilder &amp; Alternativtexte</h2>
+            <p class="section-sub">Fehlende Alternativtexte können hier direkt ohne KI ergänzt oder als dekorativ markiert werden.</p>
+          </div>
+          <button type="button" id="btn-save-images" class="btn btn-primary">
+            Änderungen übernehmen
+          </button>
+        </div>
+        <div id="images-list" class="images-list"></div>
+      </section>
+
+      <!-- Detailed Report -->
+      <section class="card" aria-labelledby="report-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="report-heading">Prüf- &amp; Reparaturbericht</h2>
+            <p class="section-sub">Transparente Übersicht aller geprüften Barrierefreiheits-Kriterien</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Bericht filtern">
+            <button type="button" class="filter-btn active" data-filter="all">Alle</button>
+            <button type="button" class="filter-btn" data-filter="fixed">Behoben</button>
+            <button type="button" class="filter-btn" data-filter="manual">Prüfen</button>
+            <button type="button" class="filter-btn" data-filter="passed">Bestanden</button>
+          </div>
+        </div>
+        <div id="findings-list" class="findings-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        100 % Client-seitiges JavaScript · Kein Server-Upload · Funktioniert lokal per Doppelklick oder auf jedem statischen Webspace ·
+        Tipp: Für barrierefreies PDF/UA das bereinigte Dokument in Word mit aktivierten „Dokumentstrukturtags für Barrierefreiheit“ exportieren.
+      </p>
+    </div>
+  </footer>
+
+  <script src="mini-zip.js"></script>
+  <script src="a11y-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
